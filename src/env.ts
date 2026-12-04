@@ -4,6 +4,10 @@ import { z } from 'zod';
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(3000),
+  // Bind address. Default loopback: on the host the app is reached only through
+  // scripts/mount-proxy.js (127.0.0.1:3901) behind the cloudflared tunnel, so nothing
+  // off-box needs port 3000/3900. Set HOST=0.0.0.0 only inside a container.
+  HOST: z.string().min(1).default('127.0.0.1'),
   BASE_URL: z.string().url(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
 
