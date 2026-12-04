@@ -6,7 +6,7 @@ import { buildServer } from './server';
 async function main() {
   const app = await buildServer();
 
-  await app.listen({ port: env.PORT, host: '0.0.0.0' });
+  await app.listen({ port: env.PORT, host: env.HOST });
   await startScheduler(app.log);
   app.log.info({ baseUrl: env.BASE_URL }, 'febc-facebook middleware ready');
 
